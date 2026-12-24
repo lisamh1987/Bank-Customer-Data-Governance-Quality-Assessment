@@ -1,0 +1,12 @@
+activity,Data Governance Council,Customer Operations Data Owner,Customer Data Steward,Data Engineering / IT,Data Quality Analyst,Information Security
+Approve governance policy,A,C,R,C,I,C
+Approve business definitions and validation thresholds,I,A,R,C,C,C
+Register source asset and metadata,I,A,R,C,R,C
+Maintain reference value register,I,A,R,C,C,I
+Execute quality checks and prepare scorecards,I,A,C,C,R,I
+Investigate exceptions and coordinate corrections,I,A,R,R,C,I
+Implement technical constraints and corrections,I,C,C,A/R,C,C
+Verify remediation and retest,I,A,R,C,R,I
+Approve access and classification,I,A,C,R,I,R
+Approve retention and disposal policy,A,C,C,R,I,R
+Review/escalate unresolved high-risk issues,A,R,R,C,C,C
