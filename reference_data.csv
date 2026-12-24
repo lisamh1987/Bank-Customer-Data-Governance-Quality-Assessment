@@ -1,0 +1,12 @@
+field,code,meaning,origin,status,proposed_steward
+Geography,France,France,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
+Geography,Germany,Germany,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
+Geography,Spain,Spain,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
+Gender,Male,Male,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
+Gender,Female,Female,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
+HasCrCard,0,No,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
+HasCrCard,1,Yes,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
+IsActiveMember,0,No,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
+IsActiveMember,1,Yes,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
+Exited,0,No,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
+Exited,1,Yes,Maven source dictionary,Documented for supplied extract; formal policy pending,Customer Data Steward
