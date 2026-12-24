@@ -1,0 +1,14 @@
+field,business_definition,data_type,business_domain,proposed_classification_real_bank,required_proposed,allowed_values_or_rule,rule_ids,metadata_gap,proposed_owner,proposed_steward
+CustomerId,Opaque customer identifier,Integer in extract; text preferred for target key,Identifier,Restricted,Yes,Positive integer; unique in extract,DQ01; DQ02; DQ03,No cross-system identity or stability proof,Customer Operations Data Owner,Customer Data Steward
+Surname,Customer last name,Text,Customer identity,Restricted,Yes,Nonblank text (training assumption),DQ01,Not a unique key; no name normalization policy supplied,Customer Operations Data Owner,Customer Data Steward
+CreditScore,Numerical customer credit score,Integer,Financial,Restricted,Yes,350-850 (proposed),DQ01; DQ04,Scoring model and range approval unknown,Customer Operations Data Owner,Customer Data Steward
+Geography,Country where customer resides,Text,Demographic,Confidential,Yes,France; Germany; Spain,DQ01; DQ05,Understood only for this extract,Customer Operations Data Owner,Customer Data Steward
+Gender,Recorded gender category,Text,Demographic,Confidential,Yes,Male; Female (source-specific),DQ01; DQ06,Do not infer; expand only with owner approval,Customer Operations Data Owner,Customer Data Steward
+Age,Customer age,Integer,Demographic,Confidential,Yes,18-120 (proposed),DQ01; DQ07; DQ15,Unit assumed years; source dictionary does not explicitly state,Customer Operations Data Owner,Customer Data Steward
+Tenure,Number of years with the bank,Integer,Relationship,Confidential,Yes,Nonnegative whole years; <= age (proposed),DQ01; DQ08; DQ15,Start date unavailable,Customer Operations Data Owner,Customer Data Steward
+Balance,Customer account balance,Decimal,Financial,Restricted,Yes,Nonnegative (proposed),DQ01; DQ09,Currency and overdraft policy unknown; zero can be legitimate,Customer Operations Data Owner,Customer Data Steward
+NumOfProducts,Count of bank products customer uses,Integer,Relationship,Confidential,Yes,1-4 (proposed),DQ01; DQ10,Product taxonomy and limits unknown,Customer Operations Data Owner,Customer Data Steward
+HasCrCard,Credit card status,Integer,Relationship,Confidential,Yes,0 No; 1 Yes,DQ01; DQ11,No underlying card details provided,Customer Operations Data Owner,Customer Data Steward
+IsActiveMember,Active membership status,Integer,Relationship,Confidential,Yes,0 No; 1 Yes,DQ01; DQ12,Activity window not defined,Customer Operations Data Owner,Customer Data Steward
+EstimatedSalary,Estimated customer salary,Decimal,Financial,Restricted,Yes,Nonnegative (proposed),DQ01; DQ13,"Currency, period and estimate methodology unknown",Customer Operations Data Owner,Customer Data Steward
+Exited,Customer churn status,Integer,Outcome,Confidential,Yes,0 No; 1 Yes,DQ01; DQ14,Churn event timing and operational definition not supplied,Customer Operations Data Owner,Customer Data Steward
