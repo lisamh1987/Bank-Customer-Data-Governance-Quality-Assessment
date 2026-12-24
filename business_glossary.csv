@@ -1,0 +1,14 @@
+term,definition,related_fields_or_metric,owner_proposed,approval_status
+Customer,Individual represented by a customer identifier in the snapshot,CustomerId,Customer Operations,Proposed
+Customer identifier,Opaque key used to distinguish a customer record,CustomerId,Customer Operations,Proposed
+Customer churn,Exited status as recorded in the snapshot; timing unknown,Exited,Customer Operations,Proposed
+Churn share,Count of valid exited=1 records divided by valid population for a segment,Exited; Geography,Customer Operations,Proposed
+Active member,Customer recorded as active; activity window unknown,IsActiveMember,Customer Operations,Proposed
+Tenure,Number of years with the bank,Tenure,Customer Operations,Source definition; policy pending
+Bank product,"Product used by the customer, e.g. account or credit card",NumOfProducts,Customer Operations,Source definition; taxonomy pending
+Data quality rule,An explicit condition checked against data,DQ01-DQ15,Customer Data Steward,Proposed
+Rule-level pass rate,Passed rule checks divided by all executed rule checks,quality_scorecard.csv,Customer Data Steward,Proposed
+Record-level pass rate,Rows without any failed checks divided by tested rows,quality_scorecard.csv,Customer Data Steward,Proposed
+Data steward,Role responsible for metadata maintenance and issue coordination,Governance charter,Data Governance Council,Proposed
+Critical data element,Attribute whose defect can directly compromise customer identity or reporting decisions,CustomerId; Exited,Customer Operations,Proposed
+Golden record,Approved consolidated customer record across sources; not established by this extract,CustomerId,Customer Operations,Proposed
