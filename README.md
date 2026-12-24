@@ -5,7 +5,7 @@ Download Bank Customer Churn at https://mavenanalytics.io/data-playground and ex
 # Bank Customer Data Governance & Quality Assessment
 
 **Independent CDMP portfolio case study**  
-Lisa Honig | Certified Data Management Professional (CDMP) â€“ Associate  
+Lisa Honig | Certified Data Management Professional (CDMP) Associate  
 Project role: Junior Data Governance & Quality Analyst (simulated)
 
 ## Executive summary
@@ -27,7 +27,7 @@ The original extract contains **10,000 customer records and 13 attributes**. All
 
 **Recommended decision:** Use the extract for training and exploratory reporting. Before adopting the data for production decisions, assign ownership, confirm source provenance and snapshot timing, validate financial units and business thresholds, and introduce per-rule monitoring with documented exception closure.
 
-> This is an independent, simulated project using a public practice dataset; it does not represent work performed for a bank or for DoorDash. Governance roles, policies and targets are proposed, not implemented at a real institution.
+> This is an independent, simulated project using a public practice dataset; it does not represent work performed for a bank. Governance roles, policies and targets are proposed, not implemented at a real institution.
 
 ## 1. Business scenario and scope
 
@@ -48,7 +48,7 @@ The fictional Customer Operations team wants consistent reporting on customer ch
 
 | Inventory item | Description |
 |---|---|
-| Asset | BANK-001 â€” Bank Customer Churn |
+| Asset | BANK-001 Bank Customer Churn |
 | Source | Maven Analytics Data Playground, `Bank_Churn.csv` and bundled data dictionary |
 | Format | CSV with header |
 | Grain | One record per customer ID, as observed in this extract |
@@ -86,7 +86,7 @@ Observed ranges are evidence for discussion, not automatically approved limits. 
 | Accuracy | Comparison with authoritative source | Not assessed; source unavailable |
 | Timeliness | Snapshot freshness vs. SLA | Not assessed; dates and SLA unavailable |
 
-The [rule register](artifacts/data_quality_rules.csv) defines each of the 15 checks, its severity, basis, target and owner. Rules supported by the source dictionary include identifier uniqueness, geography, gender categories and binary values. Other checks (such as 350â€“850 for credit score, 1â€“4 products and nonnegative balance) are training assumptions requiring approval. In particular, a legitimate overdraft may produce a negative balance.
+The [rule register](artifacts/data_quality_rules.csv) defines each of the 15 checks, its severity, basis, target and owner. Rules supported by the source dictionary include identifier uniqueness, geography, gender categories and binary values. Other checks (such as 350â€“850 for credit score, 14 products and nonnegative balance) are training assumptions requiring approval. In particular, a legitimate overdraft may produce a negative balance.
 
 ### Validation control test
 
@@ -196,9 +196,9 @@ A 99.988% controlled test pass rate would exceed the aggregate threshold despite
 
 | Phase | Priority actions | Acceptance criteria |
 |---|---|---|
-| Days 1â€“30 | Assign owner/steward; confirm source definitions, dates and financial units; approve critical rules | Signed asset inventory, dictionary and rule approvals |
-| Days 31â€“60 | Establish scheduled controls, reject queue, exception workflow, access review and source reconciliation | Documented test evidence, critical gates and approved correction procedure |
-| Days 61â€“90 | Create recurring scorecard, trend review and data governance reporting; test refresh SLA | Owner-approved monitoring dashboard and escalation review |
+| Days 30 | Assign owner/steward; confirm source definitions, dates and financial units; approve critical rules | Signed asset inventory, dictionary and rule approvals |
+| Days 60 | Establish scheduled controls, reject queue, exception workflow, access review and source reconciliation | Documented test evidence, critical gates and approved correction procedure |
+| Days 90 | Create recurring scorecard, trend review and data governance reporting; test refresh SLA | Owner-approved monitoring dashboard and escalation review |
 
 ## 10. Skills and professional relevance
 
@@ -231,7 +231,7 @@ This case brings together data profiling, rule-based validation, controlled test
 3. Review the results and compare them with the included baseline. Use the [Excel practice guide](docs/excel_practice.md) to reproduce selected rules independently.
 4. Before publishing, review the proposed governance artifacts, customize the language, and be prepared to explain why provisional thresholds require owner approval. Do not commit customer-level data.
 
-**Evidence sources:** Maven-provided `Bank_Churn.csv` and `Bank_Churn_Data_Dictionary.csv`; prior Week 1 `Data_Inventory_and_Profiling.xlsx` and Week 2 `Week_2_Data_Quality_Assessment.xlsx` were reconciled against the independently rerun analysis. The source snapshot date was not supplied. The raw data is not included in this repository.
+**Evidence sources:** Maven-provided `Bank_Churn.csv` and `Bank_Churn_Data_Dictionary.csv`. The source snapshot date was not supplied. The raw data is not included in this repository.
 
 **Limitations:** Single-table training extract. The validation rules are partly provisional and do not certify accuracy, timeliness or production fitness. The governance model, access controls, roadmap and target architecture are designed recommendations; no institutional deployment or stakeholder approvals occurred.
 
