@@ -40,7 +40,7 @@ The fictional Customer Operations team wants consistent reporting on customer ch
 - What governance and metadata gaps could compromise reporting reliability?
 - Who should approve rules, resolve exceptions, and monitor ongoing quality?
 
-**In scope:** customer snapshot, 13 attributes, provided source dictionary, Week 1 profiling, Week 2 control tests, proposed governance and lifecycle controls, exploratory churn analysis, reproducible validation and SQL examples.
+**In scope:** customer snapshot, 13 attributes, provided source dictionary, proposed governance and lifecycle controls, exploratory churn analysis, reproducible validation and SQL examples.
 
 **Out of scope:** live bank systems; customer identity matching across systems; verification of real-world balances, age or salary; time-series churn analysis; predictive modeling; regulatory certification. No actual bank architecture, policies, source-to-source lineage, refresh SLA, or currency conventions were supplied. The separate messy Excel version is not used in this assessment.
 
