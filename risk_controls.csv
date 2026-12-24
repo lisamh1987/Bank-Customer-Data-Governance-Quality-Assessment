@@ -1,0 +1,9 @@
+risk_id,risk,impact,proposed_priority,proposed_control,accountable_owner,evidence,status
+R01,Missing or duplicate customer identifier,Customer misidentification or inflated counts,Critical,Mandatory unique key validation; quarantine failed records,Customer Operations,DQ01-DQ03 run results and exception closure,Proposed; baseline/test executed
+R02,Invalid Exited indicator,Incorrect retention reporting,Critical,Validate 0/1; reconcile to authoritative churn events,Customer Operations,DQ14 result; reconciliation record,Proposed; domain test executed
+R03,Unknown source and snapshot date,Freshness and provenance unverified,High,Source manifest and receipt/load timestamp with approved SLA,Customer Operations,Versioned source manifest; freshness check,Open
+R04,Missing currency and salary period,Misleading financial comparisons,High,"Approve currency, period and financial definitions",Customer Operations,Signed data dictionary; mapped units,Open
+R05,Unapproved range thresholds,Legitimate records rejected or defects ignored,High,Owner review of thresholds and overdraft policy; boundary tests,Customer Operations,Approved versioned rules and test evidence,Open
+R06,Unauthorized customer data access,Exposure of personal and financial details,High,"Least privilege, access reviews, encryption, restricted logs",Customer Operations / InfoSec review,Access approval register and reviews,Proposed
+R07,No authoritative reconciliation,Accuracy remains unknown,High,Establish source verification sample or full reconciliation,Customer Operations,Reconciliation evidence and approved sample design,Open
+R08,Recurring quality exceptions,Repeated reporting issues or remediation delays,Medium,"Issue SLA, root cause and recurrence trending",Customer Data Steward,"Exception log, SLA and retest evidence",Proposed
