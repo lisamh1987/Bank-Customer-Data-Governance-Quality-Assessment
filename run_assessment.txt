@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Reproduce the training case without uploading or exporting row-level customer data."""
+import argparse, csv, hashlib, json, math, sqlite3, statistics
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FIELDS = "CustomerId Surname CreditScore Geography Gender Age Tenure Balance NumOfProducts HasCrCard IsActiveMember EstimatedSalary Exited".split()
+INTS = set("CustomerId CreditScore Age Tenure NumOfProducts HasCrCard IsActiveMember Exited".split())
+DECIMALS = {"Balance", "EstimatedSalary"}
+
+def parse(field, value):
+    if not value.strip(): return None
+    if field in INTS:
+        try: return int(value)
+        except ValueError: return value
+    if field in DECIMALS:
+        try: return float(value)
+        except ValueError: return value
+    return value
+
+def load(path):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != FIELDS: raise ValueError("Unexpected source schema; compare the data dictionary.")
+        rows = [{k: parse(k,r[k]) for k in FIELDS} for r in reader]
+    if not rows: raise ValueError("Source contains no records.")
+    return rows
+
+def whole(x): return type(x) is int
+def number(x): return type(x) in (int,float) and math.isfinite(x)
+def present(x): return x is not None and str(x).strip() != ""
+def integer_range(x, lo, hi): return whole(x) and lo <= x <= hi
+def nonneg(x): return number(x) and x >= 0
+
+# One rule check per row for each rule, including overlapping key checks.
+RULES = [
+("DQ01","All fields","Completeness","All 13 fields populated","Proposed required-field policy","Critical",lambda r,c: all(present(v) for v in r.values())),
+("DQ02","CustomerId","Uniqueness","ID is populated and occurs exactly once","Source dictionary","Critical",lambda r,c: present(r["CustomerId"]) and c[r["CustomerId"]]==1),
+("DQ03","CustomerId","Validity","Positive integer","Proposed identifier format","Critical",lambda r,c: whole(r["CustomerId"]) and r["CustomerId"]>0),
+("DQ04","CreditScore","Validity","Whole number 350–850","Observed range; provisional","High",lambda r,c: integer_range(r["CreditScore"],350,850)),
+("DQ05","Geography","Validity","France, Germany or Spain","Source dictionary","High",lambda r,c: r["Geography"] in ("France","Germany","Spain")),
+("DQ06","Gender","Validity","Male or Female in this extract","Source dictionary; extract-specific","Medium",lambda r,c: r["Gender"] in ("Male","Female")),
+("DQ07","Age","Validity","Whole number 18–120","Proposed adult-customer range","High",lambda r,c: integer_range(r["Age"],18,120)),
+("DQ08","Tenure","Validity","Nonnegative integer years","Dictionary units; proposed numeric rule","Medium",lambda r,c: whole(r["Tenure"]) and r["Tenure"]>=0),
+("DQ09","Balance","Validity","Numeric and nonnegative","Proposed; overdraft policy unknown","High",lambda r,c: nonneg(r["Balance"])),
+("DQ10","NumOfProducts","Validity","Whole number 1–4","Observed range; provisional","Medium",lambda r,c: integer_range(r["NumOfProducts"],1,4)),
+("DQ11","HasCrCard","Validity","Whole number 0 or 1","Source dictionary","Medium",lambda r,c: integer_range(r["HasCrCard"],0,1)),
+("DQ12","IsActiveMember","Validity","Whole number 0 or 1","Source dictionary","High",lambda r,c: integer_range(r["IsActiveMember"],0,1)),
+("DQ13","EstimatedSalary","Validity","Numeric and nonnegative","Proposed; period/currency unknown","Medium",lambda r,c: nonneg(r["EstimatedSalary"])),
+("DQ14","Exited","Validity","Whole number 0 or 1","Source dictionary","Critical",lambda r,c: integer_range(r["Exited"],0,1)),
+("DQ15","Age / Tenure","Consistency","Tenure cannot exceed age","Proposed logical relationship","High",lambda r,c: whole(r["Age"]) and whole(r["Tenure"]) and r["Tenure"]<=r["Age"]),
+]
+# Excel row numbers include the header; duplicate test copies ID from row 4.
+CHANGES=[(2,"CustomerId",None),(3,"CustomerId","COPY_ROW_4"),(5,"Surname",None),(6,"CreditScore",999),(7,"Geography","Italy"),(8,"Gender","Unknown"),(9,"Age",12),(10,"Tenure",-1),(11,"Balance",-50),(12,"NumOfProducts",0),(13,"HasCrCard",2),(14,"IsActiveMember",3),(15,"EstimatedSalary",-100),(16,"Exited",9),(17,"Tenure",90)]
+def assess(rows):
+    ids=Counter(r["CustomerId"] for r in rows)
+    totals=Counter(); affected=set(); exceptions=[]
+    for i,r in enumerate(rows,2):
+        for rid,field,dimension,requirement,basis,severity,check in RULES:
+            if not check(r,ids):
+                totals[rid]+=1; affected.add(i)
+                exceptions.append([i,rid,field,dimension,severity,"Open in controlled test"])
+    return totals,affected,exceptions
+
+def write_csv(out, name, headers, rows):
+    with (out/name).open("w",newline="",encoding="utf-8") as f:
+        w=csv.writer(f); w.writerow(headers); w.writerows(rows)
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("csv",type=Path)
+    p.add_argument("--out",type=Path,default=ROOT/"results")
+    args=p.parse_args(); out=args.out; out.mkdir(parents=True,exist_ok=True)
+    source=load(args.csv); n=len(source)
+    if any(not whole(r["Exited"]) or r["Exited"] not in (0,1) for r in source):
+        raise ValueError("Churn reporting requires valid binary Exited values.")
+    if n<16: raise ValueError("At least 16 data rows required for fixed controlled test cases.")
+    test=[r.copy() for r in source]
+    for row,field,value in CHANGES:
+        test[row-2][field]=source[2]["CustomerId"] if value=="COPY_ROW_4" else value
+    base_counts,base_rows,base_ex=assess(source)
+    test_counts,test_rows,test_ex=assess(test)
+    restored=[r.copy() for r in test]
+    for row,field,_ in CHANGES: restored[row-2][field]=source[row-2][field]
+    retest_counts,retest_rows,_=assess(restored)
+    assert restored==source
+    total_checks=n*len(RULES)
+    stages=[("Original baseline",base_counts,base_rows),("Controlled test",test_counts,test_rows),("Restored retest",retest_counts,retest_rows)]
+    write_csv(out,"quality_scorecard.csv",["stage","records","rules","total_checks","failed_checks","affected_rows","rule_pass_rate","record_pass_rate"],[[name,n,len(RULES),total_checks,sum(c.values()),len(a),1-sum(c.values())/total_checks,1-len(a)/n] for name,c,a in stages])
+    write_csv(out,"rule_results.csv",["rule_id","field","dimension","baseline_failures","test_failures","retest_failures","test_pass_rate"],[[r[0],r[1],r[2],base_counts[r[0]],test_counts[r[0]],retest_counts[r[0]],1-test_counts[r[0]]/n] for r in RULES])
+    write_csv(out,"controlled_test_exceptions.csv",["source_excel_row","rule_id","field","dimension","proposed_severity","status_at_test"],test_ex)
+    write_csv(out,"controlled_test_cases.csv",["test_id","source_excel_row","field","injected_value","restored_from_original"],[[f"T{i:02}",row,field,"blank" if value is None else value,"yes"] for i,(row,field,value) in enumerate(CHANGES,1)])
+    profile=[]
+    for f in FIELDS:
+        vals=[r[f] for r in source]; valid=[x for x in vals if present(x)]
+        nums=[x for x in valid if number(x)]; quantitative=f in (INTS|DECIMALS) and f!="CustomerId"
+        profile.append([f,len(vals),len(valid),len(vals)-len(valid),len(set(valid)),min(nums) if nums and quantitative else "",max(nums) if nums and quantitative else "",statistics.mean(nums) if nums and quantitative else ""])
+    write_csv(out,"field_profile.csv",["field","rows","populated","missing","distinct_nonblank","minimum","maximum","mean"],profile)
+    geography=[]
+    for g in sorted(set(r["Geography"] for r in source)):
+        group=[r for r in source if r["Geography"]==g]; exits=sum(r["Exited"] for r in group)
+        geography.append([g,len(group),exits,len(group)-exits,exits/len(group)])
+    write_csv(out,"churn_by_geography.csv",["geography","customers","exited","retained","churn_rate"],geography)
+    write_csv(out,"reference_distribution.csv",["field","value","count","share"],[[f,v,c,c/n] for f in ("Geography","Gender","Tenure","NumOfProducts","HasCrCard","IsActiveMember","Exited") for v,c in sorted(Counter(r[f] for r in source).items())])
+    missing=sum(not present(v) for r in source for v in r.values())
+    duplicate_ids=sum(c-1 for v,c in Counter(r["CustomerId"] for r in source if present(r["CustomerId"])).items() if c>1)
+    duplicate_rows=n-len({tuple(r[f] for f in FIELDS) for r in source})
+    summary={"source_file":args.csv.name,"sha256":hashlib.sha256(args.csv.read_bytes()).hexdigest(),"records":n,"fields":len(FIELDS),"missing_cells":missing,"duplicate_id_occurrences_beyond_first":duplicate_ids,"duplicate_full_rows":duplicate_rows,"zero_balance":sum(r["Balance"]==0 for r in source),"min_estimated_salary":min(r["EstimatedSalary"] for r in source),"exited":sum(r["Exited"] for r in source),"baseline_rule_failures":sum(base_counts.values()),"controlled_rule_failures":sum(test_counts.values()),"controlled_affected_rows":len(test_rows),"modified_rows":len(CHANGES),"all_modified_rows_detected":all(row in test_rows for row,_,_ in CHANGES),"restored_rule_failures":sum(retest_counts.values()),"restored_affected_rows":len(retest_rows)}
+    # Independently cross-check geography/duplicate keys with SQLite.
+    db=sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE customers ("+",".join(f+' '+('INTEGER' if f in INTS else 'REAL' if f in DECIMALS else 'TEXT') for f in FIELDS)+")")
+    db.executemany("INSERT INTO customers VALUES ("+",".join("?" for _ in FIELDS)+")",([r[f] for f in FIELDS] for r in source))
+    sql_geo=db.execute("SELECT Geography, COUNT(*), SUM(Exited), COUNT(*)-SUM(Exited), 1.0*SUM(Exited)/COUNT(*) FROM customers GROUP BY Geography ORDER BY Geography").fetchall()
+    assert [tuple(x) for x in geography]==sql_geo
+    sql_dupes=db.execute("SELECT COALESCE(SUM(n-1),0) FROM (SELECT COUNT(*) n FROM customers WHERE CustomerId IS NOT NULL GROUP BY CustomerId HAVING COUNT(*)>1)").fetchone()[0]
+    assert duplicate_ids==sql_dupes
+    # Execute all delivered SQL statements as a smoke test.
+    statements="\n".join(line for line in (ROOT/"sql"/"validation_queries.sql").read_text(encoding="utf-8").splitlines() if not line.strip().startswith("--")).split(";")
+    for statement in statements:
+        if statement.strip() and not all(line.strip().startswith("--") or not line.strip() for line in statement.splitlines()):
+            db.execute(statement).fetchall()
+    db.close()
+    summary["sqlite_cross_checks"]="Passed: geography totals/rates, duplicate IDs, query execution"
+    (out/"assessment_summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+    print(json.dumps(summary,indent=2))
+if __name__=="__main__": main()
+
