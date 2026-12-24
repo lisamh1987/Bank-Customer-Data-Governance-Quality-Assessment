@@ -1,0 +1,9 @@
+kpi,numerator,denominator,target_proposed,cadence,owner,baseline,qualification
+Customer ID completeness,Rows with populated ID,Rows tested,100%,Each load,Steward,100%,Extract only
+Customer ID uniqueness,Distinct populated IDs,Populated IDs,100%,Each load,Steward,100%,Completeness tracked separately
+Exited domain validity,Rows with valid exit status,Rows tested,100%,Each load,Steward,100%,Domain not accuracy
+Overall rule pass rate,Passing rule checks,Executed rule checks,>=99.5%,Weekly,Steward,100%,Do not substitute for critical gates
+Record-level pass rate,Rows with zero failed checks,Rows tested,Monitor trend,Weekly,Steward,100%,Implemented rules only
+Open critical exceptions,Unresolved critical exceptions,Not applicable,0,Before release,Owner,0 detected,Actual production issue state unknown
+SLA resolution,Eligible closed exceptions within SLA,Eligible closed exceptions,>=95%,Monthly,Owner,Not assessed,Dates and approved SLA needed
+Freshness,Elapsed time since source snapshot,Not applicable,Owner approved SLA,Each load,Owner,Not assessed,Snapshot timestamp missing
