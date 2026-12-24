@@ -212,18 +212,6 @@ This case brings together data profiling, rule-based validation, controlled test
 | Document & Content Management | Versioned artifacts, issue evidence and approval procedure |
 | Data Warehousing & BI | Validated snapshot counts, churn results and KPI definitions; no production BI deployment |
 
-## 11. How to reproduce this case
-
-1. Download the **Bank Customer Churn** dataset from [Maven Analytics Data Playground](https://mavenanalytics.io/data-playground). Use the original `Bank_Churn.csv` from the package, not the messy workbook. Place it in the local `data/` folder. No raw dataset is bundled; check Maven's terms before redistributing.
-2. From the repository root, run Python 3 (standard library only):
-
-   ```bash
-   python analysis/run_assessment.py data/Bank_Churn.csv
-   ```
-
-   The script writes aggregate CSV/JSON evidence to `results/`. It creates the controlled and restored records only in memory. It independently cross-checks geography totals/rates and duplicate ID counts in SQLite and smoke-tests the delivered SQL queries. A changed CSV may produce different results; compare its checksum with [the assessment summary](results/assessment_summary.json).
-3. Review the results and compare them with the included baseline. Use the [Excel practice guide](docs/excel_practice.md) to reproduce selected rules independently.
-4. Before publishing, review the proposed governance artifacts, customize the language, and be prepared to explain why provisional thresholds require owner approval. Do not commit customer-level data.
 
 **Evidence sources:** Maven-provided `Bank_Churn.csv` and `Bank_Churn_Data_Dictionary.csv`. The source snapshot date was not supplied. The raw data is not included in this repository.
 
