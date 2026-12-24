@@ -1,0 +1,16 @@
+test_id,source_excel_row,field,injected_value,restored_from_original
+T01,2,CustomerId,blank,yes
+T02,3,CustomerId,COPY_ROW_4,yes
+T03,5,Surname,blank,yes
+T04,6,CreditScore,999,yes
+T05,7,Geography,Italy,yes
+T06,8,Gender,Unknown,yes
+T07,9,Age,12,yes
+T08,10,Tenure,-1,yes
+T09,11,Balance,-50,yes
+T10,12,NumOfProducts,0,yes
+T11,13,HasCrCard,2,yes
+T12,14,IsActiveMember,3,yes
+T13,15,EstimatedSalary,-100,yes
+T14,16,Exited,9,yes
+T15,17,Tenure,90,yes

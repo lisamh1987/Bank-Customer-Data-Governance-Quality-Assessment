@@ -1,0 +1,19 @@
+source_excel_row,rule_id,field,dimension,proposed_severity,status_at_test
+2,DQ01,All fields,Completeness,Critical,Open in controlled test
+2,DQ02,CustomerId,Uniqueness,Critical,Open in controlled test
+2,DQ03,CustomerId,Validity,Critical,Open in controlled test
+3,DQ02,CustomerId,Uniqueness,Critical,Open in controlled test
+4,DQ02,CustomerId,Uniqueness,Critical,Open in controlled test
+5,DQ01,All fields,Completeness,Critical,Open in controlled test
+6,DQ04,CreditScore,Validity,High,Open in controlled test
+7,DQ05,Geography,Validity,High,Open in controlled test
+8,DQ06,Gender,Validity,Medium,Open in controlled test
+9,DQ07,Age,Validity,High,Open in controlled test
+10,DQ08,Tenure,Validity,Medium,Open in controlled test
+11,DQ09,Balance,Validity,High,Open in controlled test
+12,DQ10,NumOfProducts,Validity,Medium,Open in controlled test
+13,DQ11,HasCrCard,Validity,Medium,Open in controlled test
+14,DQ12,IsActiveMember,Validity,High,Open in controlled test
+15,DQ13,EstimatedSalary,Validity,Medium,Open in controlled test
+16,DQ14,Exited,Validity,Critical,Open in controlled test
+17,DQ15,Age / Tenure,Consistency,High,Open in controlled test

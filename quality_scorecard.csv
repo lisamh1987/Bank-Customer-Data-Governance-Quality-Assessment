@@ -1,0 +1,4 @@
+stage,records,rules,total_checks,failed_checks,affected_rows,rule_pass_rate,record_pass_rate
+Original baseline,10000,15,150000,0,0,1.0,1.0
+Controlled test,10000,15,150000,18,16,0.99988,0.9984
+Restored retest,10000,15,150000,0,0,1.0,1.0

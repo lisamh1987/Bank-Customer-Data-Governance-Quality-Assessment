@@ -1,0 +1,20 @@
+{
+  "source_file": "Bank_Churn.csv",
+  "sha256": "b92dc6ce334347fdb64ce17c8637dab0053bd368d1e823335bbaf1f21ed34725",
+  "records": 10000,
+  "fields": 13,
+  "missing_cells": 0,
+  "duplicate_id_occurrences_beyond_first": 0,
+  "duplicate_full_rows": 0,
+  "zero_balance": 3617,
+  "min_estimated_salary": 11.58,
+  "exited": 2037,
+  "baseline_rule_failures": 0,
+  "controlled_rule_failures": 18,
+  "controlled_affected_rows": 16,
+  "modified_rows": 15,
+  "all_modified_rows_detected": true,
+  "restored_rule_failures": 0,
+  "restored_affected_rows": 0,
+  "sqlite_cross_checks": "Passed: geography totals/rates, duplicate IDs, query execution"
+}

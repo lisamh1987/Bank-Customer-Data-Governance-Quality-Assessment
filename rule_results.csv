@@ -1,0 +1,16 @@
+rule_id,field,dimension,baseline_failures,test_failures,retest_failures,test_pass_rate
+DQ01,All fields,Completeness,0,2,0,0.9998
+DQ02,CustomerId,Uniqueness,0,3,0,0.9997
+DQ03,CustomerId,Validity,0,1,0,0.9999
+DQ04,CreditScore,Validity,0,1,0,0.9999
+DQ05,Geography,Validity,0,1,0,0.9999
+DQ06,Gender,Validity,0,1,0,0.9999
+DQ07,Age,Validity,0,1,0,0.9999
+DQ08,Tenure,Validity,0,1,0,0.9999
+DQ09,Balance,Validity,0,1,0,0.9999
+DQ10,NumOfProducts,Validity,0,1,0,0.9999
+DQ11,HasCrCard,Validity,0,1,0,0.9999
+DQ12,IsActiveMember,Validity,0,1,0,0.9999
+DQ13,EstimatedSalary,Validity,0,1,0,0.9999
+DQ14,Exited,Validity,0,1,0,0.9999
+DQ15,Age / Tenure,Consistency,0,1,0,0.9999
