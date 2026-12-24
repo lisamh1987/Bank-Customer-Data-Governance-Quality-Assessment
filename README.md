@@ -25,7 +25,6 @@ The original extract contains **10,000 customer records and 13 attributes**. All
 | Restored retest failed checks | 0 of 150,000 |
 | Exited customers (snapshot) | 2,037 (20.37%) |
 
-**Recommended decision:** Use the extract for training and exploratory reporting. Before adopting the data for production decisions, assign ownership, confirm source provenance and snapshot timing, validate financial units and business thresholds, and introduce per-rule monitoring with documented exception closure.
 
 > This is an independent, simulated project using a public practice dataset; it does not represent work performed for a bank. Governance roles, policies and targets are proposed, not implemented at a real institution.
 
@@ -38,11 +37,6 @@ The fictional Customer Operations team wants consistent reporting on customer ch
 - Are customer attributes consistent with source definitions and proposed business rules?
 - Can the controls detect known defects without changing the original CSV?
 - What governance and metadata gaps could compromise reporting reliability?
-- Who should approve rules, resolve exceptions, and monitor ongoing quality?
-
-**In scope:** customer snapshot, 13 attributes, provided source dictionary, proposed governance and lifecycle controls, exploratory churn analysis, reproducible validation and SQL examples.
-
-**Out of scope:** live bank systems; customer identity matching across systems; verification of real-world balances, age or salary; time-series churn analysis; predictive modeling; regulatory certification. No actual bank architecture, policies, source-to-source lineage, refresh SLA, or currency conventions were supplied. The separate messy Excel version is not used in this assessment.
 
 ## 2. Data discovery and asset inventory
 
@@ -86,7 +80,7 @@ Observed ranges are evidence for discussion, not automatically approved limits. 
 | Accuracy | Comparison with authoritative source | Not assessed; source unavailable |
 | Timeliness | Snapshot freshness vs. SLA | Not assessed; dates and SLA unavailable |
 
-The [rule register](artifacts/data_quality_rules.csv) defines each of the 15 checks, its severity, basis, target and owner. Rules supported by the source dictionary include identifier uniqueness, geography, gender categories and binary values. Other checks (such as 350â€“850 for credit score, 14 products and nonnegative balance) are training assumptions requiring approval. In particular, a legitimate overdraft may produce a negative balance.
+The [rule register](artifacts/data_quality_rules.csv) defines each of the 15 checks, its severity, basis, target and owner. Rules supported by the source dictionary include identifier uniqueness, geography, gender categories and binary values. Other checks (such as 350-850 for credit score, 14 products and nonnegative balance) are training assumptions requiring approval. In particular, a legitimate overdraft may produce a negative balance.
 
 ### Validation control test
 
